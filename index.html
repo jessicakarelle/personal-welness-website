@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mon Planning Bien-être | Jessica Karelle</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>Mon Planning Bien-être</h1>
+                    <p class="header-subtitle">11 février - 22 août 2026</p>
+                </div>
+                <div class="header-right">
+                    <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span id="current-date"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <div class="nav-container">
+                <button class="nav-tab active" data-tab="planning">
+                    <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Planning Quotidien
+                </button>
+                <button class="nav-tab" data-tab="workout">
+                    <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M6.5 6.5h11v11h-11z"></path>
+                        <path d="M21 12h-3M6 12H3M12 21v-3M12 6V3"></path>
+                    </svg>
+                    Guide Fitness
+                </button>
+                <button class="nav-tab" data-tab="skincare">
+                    <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    Routine Beauté
+                </button>
+                <button class="nav-tab" data-tab="nutrition">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-droplets w-4 h-4">
+                        <path
+                            d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path>
+                        <path
+                            d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path>
+                    </svg>
+                    Nutrition
+                </button>
+                <button class="nav-tab" data-tab="resources">
+                    <svg
+                        class="icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                    Ressources
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Planning Tab -->
+            <div id="planning-tab" class="tab-content active">
+                <!-- Progress Bar -->
+                <div class="progress-card">
+                    <p class="progress-label">Progression du jour</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <p class="progress-text" id="progress-text">0% complété</p>
+                </div>
+
+                <!-- Day Selector -->
+                <div class="day-selector" id="day-selector"></div>
+
+                <!-- Schedule -->
+                <div class="schedule-container" id="schedule-container"></div>
+            </div>
+
+            <!-- Workout Tab -->
+            <div id="workout-tab" class="tab-content">
+                <div class="info-card info-card-green">
+                    <h2>Programme Fitness Équilibré</h2>
+                    <p>Activité physique modérée et progressive pour rester en forme</p>
+                </div>
+
+                <div class="content-card">
+                    <h3>
+                        <svg
+                            class="icon text-green"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M6.5 6.5h11v11h-11z"></path>
+                            <path d="M21 12h-3M6 12H3M12 21v-3M12 6V3"></path>
+                        </svg>
+                        Cardio
+                    </h3>
+                    <div class="exercise-list">
+                        <div class="exercise-item">
+                            <span class="exercise-number">1</span>5 min échauffement (marche rapide)
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number">2</span>20 min alternance: 2 min course/jogging + 1 min marche
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number">3</span>5 min retour au calme + étirements
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>
+                        <svg
+                            class="icon text-green"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M6.5 6.5h11v11h-11z"></path>
+                            <path d="M21 12h-3M6 12H3M12 21v-3M12 6V3"></path>
+                        </svg>
+                        Renforcement
+                    </h3>
+                    <div class="exercise-list">
+                        <div class="exercise-item"><span class="exercise-number">1</span>15 squats (3 séries)</div>
+                        <div class="exercise-item">
+                            <span class="exercise-number">2</span>10 fentes par jambe (3 séries)
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number">3</span>15 pompes (modifiées si besoin, 3 séries)
+                        </div>
+                        <div class="exercise-item"><span class="exercise-number">4</span>30 sec planche (3 séries)</div>
+                        <div class="exercise-item"><span class="exercise-number">5</span>20 abdominaux (3 séries)</div>
+                        <div class="exercise-item"><span class="exercise-number">6</span>Étirements 10 min</div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>
+                        <svg
+                            class="icon text-green"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M6.5 6.5h11v11h-11z"></path>
+                            <path d="M21 12h-3M6 12H3M12 21v-3M12 6V3"></path>
+                        </svg>
+                        Yoga/Pilates
+                    </h3>
+                    <div class="exercise-list">
+                        <div class="exercise-item"><span class="exercise-number">1</span>Salutation au soleil x5</div>
+                        <div class="exercise-item">
+                            <span class="exercise-number">2</span>Postures d'équilibre (arbre, guerrier)
+                        </div>
+                        <div class="exercise-item"><span class="exercise-number">3</span>Renforcement du core</div>
+                        <div class="exercise-item"><span class="exercise-number">4</span>Étirements profonds</div>
+                        <div class="exercise-item"><span class="exercise-number">5</span>Relaxation finale 5 min</div>
+                    </div>
+                </div>
+
+                <div class="warning-card warning-yellow">
+                    <h3>Conseils importants</h3>
+                    <ul>
+                        <li>Écoute ton corps et ne force jamais si tu ressens une douleur</li>
+                        <li>Hydrate-toi bien avant, pendant et après l'effort</li>
+                        <li>Progresse graduellement, ne cherche pas la performance</li>
+                        <li>Le repos est aussi important que l'activité</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Skincare Tab -->
+            <div id="skincare-tab" class="tab-content">
+                <div class="info-card info-card-pink">
+                    <h2>Routine Soin de la Peau</h2>
+                    <p>Une belle peau commence par des soins réguliers et adaptés</p>
+                </div>
+
+                <div class="content-card">
+                    <h3>
+                        <svg
+                            class="icon text-pink"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        Routine Matin
+                    </h3>
+                    <div class="exercise-list">
+                        <div class="exercise-item">
+                            <span class="exercise-number pink">1</span>Nettoyage doux du visage à l'eau tiède
+                        </div>
+                        <div class="exercise-item"><span class="exercise-number pink">2</span>Tonique hydratant</div>
+                        <div class="exercise-item">
+                            <span class="exercise-number pink">3</span>Sérum vitamine C (pour l'éclat)
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number pink">4</span>Crème hydratante légère
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number pink">5</span>Protection solaire SPF 30+ (ESSENTIEL)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>
+                        <svg
+                            class="icon text-pink"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        Routine Soir
+                    </h3>
+                    <div class="exercise-list">
+                        <div class="exercise-item">
+                            <span class="exercise-number pink">1</span>Démaquillage si nécessaire
+                        </div>
+                        <div class="exercise-item"><span class="exercise-number pink">2</span>Nettoyage du visage</div>
+                        <div class="exercise-item"><span class="exercise-number pink">3</span>Tonique</div>
+                        <div class="exercise-item">
+                            <span class="exercise-number pink">4</span>Sérum (acide hyaluronique ou niacinamide)
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number pink">5</span>Crème de nuit hydratante
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>
+                        <svg
+                            class="icon text-pink"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        Routine Hebdomadaire
+                    </h3>
+                    <div class="exercise-list">
+                        <div class="exercise-item">
+                            <span class="exercise-number pink">1</span>Gommage doux 1-2x/semaine
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number pink">2</span>Masque hydratant ou purifiant 1x/semaine
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number pink">3</span>Boire 2L d'eau par jour (crucial pour la peau)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-card warning-purple">
+                    <h3>Pour une peau éclatante</h3>
+                    <ul>
+                        <li>Dors 8h par nuit minimum - le sommeil est crucial</li>
+                        <li>Bois 2L d'eau par jour pour l'hydratation de l'intérieur</li>
+                        <li>Mange des fruits et légumes riches en vitamines</li>
+                        <li>La protection solaire est NON NÉGOCIABLE même en hiver</li>
+                        <li>Évite de toucher ton visage pendant la journée</li>
+                        <li>Change ta taie d'oreiller régulièrement</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Nutrition Tab -->
+            <div id="nutrition-tab" class="tab-content">
+                <div class="info-card info-card-blue">
+                    <h2>Guide Nutrition Équilibrée</h2>
+                    <p>Nourrir ton corps sainement pour avoir de l'énergie et te sentir bien</p>
+                </div>
+
+                <div class="content-card">
+                    <h3>
+                        <svg
+                            class="icon text-blue"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                        Structure des repas
+                    </h3>
+                    <div class="exercise-list">
+                        <div class="exercise-item">
+                            <span class="exercise-number blue">1</span>Petit-déjeuner: Flocons d'avoine + fruits +
+                            yaourt grec
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number blue">2</span>Collation: Fruits frais ou fruits secs
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number blue">3</span>Déjeuner: Protéines (poulet, poisson) + légumes +
+                            féculents complets
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number blue">4</span>Collation: Noix ou smoothie
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number blue">5</span>Dîner: Léger - soupe + salade + protéines
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number blue">6</span>Hydratation: 2-2.5L d'eau par jour
+                        </div>
+                        <div class="exercise-item">
+                            <span class="exercise-number blue">7</span>Éviter: Sodas, fast-food excessif, grignotages
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="warning-card warning-green">
+                        <h3>À privilégier</h3>
+                        <ul>
+                            <li>Protéines maigres (poulet, poisson, œufs)</li>
+                            <li>Légumes variés et colorés</li>
+                            <li>Fruits frais</li>
+                            <li>Céréales complètes (riz brun, quinoa)</li>
+                            <li>Bonnes graisses (avocat, noix, huile d'olive)</li>
+                            <li>Produits laitiers ou alternatives</li>
+                        </ul>
+                    </div>
+
+                    <div class="warning-card warning-orange">
+                        <h3>À limiter</h3>
+                        <ul>
+                            <li>Aliments ultra-transformés</li>
+                            <li>Sucres ajoutés et sodas</li>
+                            <li>Fast-food fréquent</li>
+                            <li>Friture excessive</li>
+                            <li>Snacks industriels</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="warning-card warning-red">
+                    <h3>Important à savoir</h3>
+                    <ul>
+                        <li>Ne saute JAMAIS de repas, ton corps a besoin d'énergie</li>
+                        <li>Mange quand tu as faim, arrête-toi quand tu es rassasiée</li>
+                        <li>Pas de régime restrictif - cela nuit à ta croissance et ta santé</li>
+                        <li>Profite des repas en famille sans culpabilité</li>
+                        <li>L'équilibre et la variété sont la clé, pas la restriction</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Resources Tab (NEW!) -->
+            <div id="resources-tab" class="tab-content">
+                <div class="content-card">
+                    <h3>Études – Informatique</h3>
+                    <ul class="resources-list">
+                        <li>
+                            <a href="https://developer.mozilla.org/fr/" target="_blank"
+                                >MDN Web Docs – Référence HTML/CSS/JS</a
+                            >
+                        </li>
+                        <li><a href="https://react.dev/learn" target="_blank">Documentation officielle React</a></li>
+                        <li><a href="https://roadmap.sh/frontend" target="_blank">Roadmap Frontend Developer</a></li>
+                        <li>
+                            <a href="https://www.codecademy.com/learn" target="_blank"
+                                >Codecademy – Cours interactifs</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <h3>Sport & Mouvement</h3>
+                    <ul class="resources-list">
+                        <li>
+                            <a href="https://www.nike.com/ntc-app" target="_blank"
+                                >Nike Training Club – entraînements gratuits</a
+                            >
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/@MoveWithNicole" target="_blank"
+                                >Pilates & posture (Move With Nicole)</a
+                            >
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/@blogilates" target="_blank"
+                                >Blogilates – Pilates fun et efficace</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <h3>Bien-être & organisation</h3>
+                    <ul class="resources-list">
+                        <li><a href="https://todoist.com/fr" target="_blank">Todoist – gestion de tâches</a></li>
+                        <li>
+                            <a href="https://www.notion.so/fr-fr" target="_blank">Notion – organisation scolaire</a>
+                        </li>
+                        <li><a href="https://www.forest.app/" target="_blank">Forest – concentration et focus</a></li>
+                    </ul>
+                </div>
+
+                <div class="content-card">
+                    <h3>Beauté & Soins de la peau</h3>
+                    <ul class="resources-list">
+                        <li>
+                            <a href="https://www.youtube.com/@Hyram" target="_blank">Hyram – conseils soins de peau</a>
+                        </li>
+                        <li>
+                            <a href="https://incidecoder.com/" target="_blank"
+                                >INCIDecoder – analyse ingrédients cosmétiques</a
+                            >
+                        </li>
+                        <li>
+                            <a href="https://www.paulaschoice.com/ingredient-dictionary" target="_blank"
+                                >Paula's Choice – dictionnaire ingrédients</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>
